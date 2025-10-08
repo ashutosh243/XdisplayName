@@ -21,7 +21,10 @@ const App = () => {
         <button type='submit'>submit</button>
       </form>
       <div className="container">
-          Full Name: {finalData.firstname} {finalData.lastname} 
+            {
+            (finalData.firstname!=''&&finalData.lastname!=='')&&
+            (`Full Name: ${finalData.firstname} ${finalData.lastname}`)
+          }
       </div>
     </div>
   </>);
