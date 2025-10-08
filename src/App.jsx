@@ -4,10 +4,13 @@ import { useState } from 'react';
 const App = () => {
 
   const [formData, setFormData] = useState({ firstname: "", lastname: "" });
+  const [finalData,setFinalData]=useState({firstname:'',lastname:''});
   const changeHandler = (e) => {
     setFormData((prev) => { return { ...prev, [e.target.name]: e.target.value } });
   }
-  const handleSubmit=()=>{
+  const handleSubmit=(e)=>{
+       e.preventDefault();
+       setFinalData(formData);
 
   }
   return (<>
@@ -18,7 +21,7 @@ const App = () => {
         <button type='submit'>submit</button>
       </form>
       <div className="container">
-          Full Name: {formData.firstname} {formData.lastname} 
+          Full Name: {finalData.firstname} {finalData.lastname} 
       </div>
     </div>
   </>);
